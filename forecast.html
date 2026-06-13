@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forecast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://kit.fontawesome.com/2195e14f1b.js" crossorigin="anonymous"></script>
+
+<style>
+
+body{
+font-family:Poppins;
+background:#050816;
+color:white;
+margin:0;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 8%;
+background:rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.logo span{
+color:#00e5ff;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+}
+
+nav ul li{
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+}
+
+.title{
+text-align:center;
+margin-top:50px;
+font-size:50px;
+}
+
+.cards{
+padding:80px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:25px;
+text-align:center;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card i{
+font-size:60px;
+color:#00e5ff;
+margin:20px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Weather<span>X</span>
+</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="forecast.html">Forecast</a></li>
+<li><a href="charts.html">Charts</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+
+</nav>
+
+<h1 class="title">
+7-Day Forecast
+</h1>
+
+<section class="cards">
+
+<div class="card">
+<h2>Monday</h2>
+<i class="fa-solid fa-sun"></i>
+<p>31°C Sunny</p>
+</div>
+
+<div class="card">
+<h2>Tuesday</h2>
+<i class="fa-solid fa-cloud"></i>
+<p>28°C Cloudy</p>
+</div>
+
+<div class="card">
+<h2>Wednesday</h2>
+<i class="fa-solid fa-cloud-rain"></i>
+<p>24°C Rainy</p>
+</div>
+
+<div class="card">
+<h2>Thursday</h2>
+<i class="fa-solid fa-bolt"></i>
+<p>22°C Storm</p>
+</div>
+
+</section>
+
+</body>
+</html>

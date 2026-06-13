@@ -1,0 +1,1928 @@
+<!--
+========================================================
+FULL MULTI-PAGE WEATHER WEBSITE
+PAGES:
+1. index.html
+2. forecast.html
+3. charts.html
+4. about.html
+
+FEATURES:
+✔ Modern UI
+✔ Animated Gradient Background
+✔ Floating Particles
+✔ Smooth Scroll
+✔ Glassmorphism
+✔ Sidebar Navigation
+✔ Weather Cards
+✔ Forecast Timeline
+✔ Animated Charts
+✔ Responsive Design
+✔ Dynamic Hover Effects
+
+IMPORTANT:
+Create 4 separate files and paste code accordingly.
+========================================================
+-->
+
+<!-- ================================================= -->
+<!-- ================= index.html ==================== -->
+<!-- ================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherX - Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/2195e14f1b.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ================= BACKGROUND ================= */
+
+        body::before {
+
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+
+            background: linear-gradient(-45deg,
+                    #000000,
+                    #111111,
+                    #1f1f1f,
+                    #2d2d2d,
+                    #3a3a3a);
+
+            background-size: 400% 400%;
+
+            animation: gradientBG 12s ease infinite;
+
+            z-index: -5;
+        }
+
+        @keyframes gradientBG {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+        /* ================= PARTICLES ================= */
+
+        .particles {
+
+            position: fixed;
+            width: 100%;
+            height: 100%;
+
+            top: 0;
+            left: 0;
+
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+
+            background-size: 40px 40px;
+
+            animation: particlesMove 20s linear infinite;
+
+            z-index: -4;
+        }
+
+        @keyframes particlesMove {
+
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-120px);
+            }
+
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+
+            width: 100%;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: fixed;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background: rgba(0, 0, 0, 0.45);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #00e5ff;
+        }
+
+        nav ul {
+
+            display: flex;
+            gap: 35px;
+        }
+
+        nav ul li {
+
+            list-style: none;
+        }
+
+        nav ul li a {
+
+            text-decoration: none;
+            color: white;
+
+            transition: 0.4s;
+        }
+
+        nav ul li a:hover {
+
+            color: #00e5ff;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        .hero h1 {
+
+            font-size: 75px;
+
+            line-height: 1.2;
+
+            animation: fadeUp 1s ease;
+        }
+
+        .hero h1 span {
+
+            color: #00e5ff;
+        }
+
+        .hero p {
+
+            margin-top: 20px;
+
+            font-size: 22px;
+
+            color: #d1d5db;
+
+            max-width: 800px;
+
+            animation: fadeUp 1.5s ease;
+        }
+
+        .hero-btn {
+
+            margin-top: 35px;
+        }
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 15px 35px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            color: white;
+
+            background: linear-gradient(45deg,
+                    #3a3a3a,
+                    #8a8a8a);
+
+            transition: 0.4s;
+
+            margin: 10px;
+        }
+
+        .btn:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 0 20px #00e5ff;
+        }
+
+        /* ================= WEATHER CARDS ================= */
+
+        .section {
+
+            padding: 100px 8%;
+        }
+
+        .title {
+
+            text-align: center;
+
+            font-size: 48px;
+
+            margin-bottom: 60px;
+        }
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .card:hover {
+
+            transform: translateY(-12px);
+        }
+
+        .card i {
+
+            font-size: 60px;
+
+            color: #00e5ff;
+
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+
+            font-size: 32px;
+        }
+
+        .card p {
+
+            margin-top: 10px;
+
+            color: #d1d5db;
+        }
+
+        /* ================= SCROLL SECTION ================= */
+
+        .scroll-section {
+
+            margin-top: 80px;
+
+            overflow-x: auto;
+
+            display: flex;
+
+            gap: 25px;
+
+            padding-bottom: 20px;
+        }
+
+        .scroll-card {
+
+            min-width: 250px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            transition: 0.4s;
+        }
+
+        .scroll-card:hover {
+
+            transform: scale(1.05);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ================= ANIMATION ================= */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="particles"></div>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            Weather<span>X</span>
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="forecast.html">Forecast</a></li>
+            <li><a href="charts.html">Charts</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            Modern <span>Weather</span><br>
+            Dashboard
+        </h1>
+
+        <p>
+            Experience beautiful animated weather forecasts,
+            real-time climate insights, charts, and forecasts
+            with modern UI effects.
+        </p>
+
+        <div class="hero-btn">
+
+            <a href="forecast.html" class="btn">
+                View Forecast
+            </a>
+
+            <a href="charts.html" class="btn">
+                Open Charts
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- WEATHER CARDS -->
+
+    <section class="section">
+
+        <h1 class="title">
+            Today's Weather
+        </h1>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-temperature-half"></i>
+
+                <h2>28°C</h2>
+
+                <p>Temperature</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <h2>12 km/h</h2>
+
+                <p>Wind Speed</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-cloud-rain"></i>
+
+                <h2>68%</h2>
+
+                <p>Humidity</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-sun"></i>
+
+                <h2>Sunny</h2>
+
+                <p>Condition</p>
+
+            </div>
+
+        </div>
+
+        <!-- HORIZONTAL SCROLL -->
+
+        <div class="scroll-section">
+
+            <div class="scroll-card">
+
+                <h2>Monday</h2>
+
+                <p>☀ 31°C</p>
+
+            </div>
+
+            <div class="scroll-card">
+
+                <h2>Tuesday</h2>
+
+                <p>☁ 27°C</p>
+
+            </div>
+
+            <div class="scroll-card">
+
+                <h2>Wednesday</h2>
+
+                <p>🌧 24°C</p>
+
+            </div>
+
+            <div class="scroll-card">
+
+                <h2>Thursday</h2>
+
+                <p>⛈ 23°C</p>
+
+            </div>
+
+            <div class="scroll-card">
+
+                <h2>Friday</h2>
+
+                <p>☀ 30°C</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        © 2026 WeatherX | Designed by Saurabh
+
+    </footer>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================================================= -->
+<!-- ================ forecast.html ================== -->
+<!-- ================================================= -->
+
+<!--
+CREATE NEW FILE: forecast.html
+-->
+
+<!-- Use SAME CSS from index.html -->
+
+<!-- Replace BODY with this -->
+
+<body>
+
+    <div class="particles"></div>
+
+    <nav>
+
+        <div class="logo">
+            Weather<span>X</span>
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="forecast.html">Forecast</a></li>
+            <li><a href="charts.html">Charts</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="section">
+
+        <h1 class="title">
+            7-Day Forecast
+        </h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Monday</h2>
+                <i class="fa-solid fa-sun"></i>
+                <p>31°C Sunny</p>
+            </div>
+
+            <div class="card">
+                <h2>Tuesday</h2>
+                <i class="fa-solid fa-cloud"></i>
+                <p>28°C Cloudy</p>
+            </div>
+
+            <div class="card">
+                <h2>Wednesday</h2>
+                <i class="fa-solid fa-cloud-rain"></i>
+                <p>24°C Rainy</p>
+            </div>
+
+            <div class="card">
+                <h2>Thursday</h2>
+                <i class="fa-solid fa-bolt"></i>
+                <p>22°C Storm</p>
+            </div>
+
+            <div class="card">
+                <h2>Friday</h2>
+                <i class="fa-solid fa-sun"></i>
+                <p>30°C Sunny</p>
+            </div>
+
+            <div class="card">
+                <h2>Saturday</h2>
+                <i class="fa-solid fa-cloud"></i>
+                <p>26°C Cloudy</p>
+            </div>
+
+            <div class="card">
+                <h2>Sunday</h2>
+                <i class="fa-solid fa-cloud-showers-heavy"></i>
+                <p>25°C Heavy Rain</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================================================= -->
+<!-- ================= charts.html =================== -->
+<!-- ================================================= -->
+
+<!--
+CREATE NEW FILE: charts.html
+-->
+
+<!-- Include Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<body>
+
+    <div class="particles"></div>
+
+    <nav>
+
+        <div class="logo">
+            Weather<span>X</span>
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="forecast.html">Forecast</a></li>
+            <li><a href="charts.html">Charts</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="section">
+
+        <h1 class="title">
+            Weather Analytics
+        </h1>
+
+        <div class="card">
+
+            <canvas id="weatherChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        const ctx =
+            document.getElementById('weatherChart');
+
+        new Chart(ctx, {
+
+            type: 'line',
+
+            data: {
+
+                labels: [
+                    'Mon',
+                    'Tue',
+                    'Wed',
+                    'Thu',
+                    'Fri',
+                    'Sat',
+                    'Sun'
+                ],
+
+                datasets: [{
+
+                    label: 'Temperature °C',
+
+                    data: [
+                        30,
+                        28,
+                        24,
+                        22,
+                        31,
+                        27,
+                        26
+                    ],
+
+                    borderColor: '#00e5ff',
+
+                    backgroundColor: 'rgba(0,229,255,0.2)',
+
+                    fill: true,
+
+                    tension: 0.4
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================================================= -->
+<!-- ================= about.html ==================== -->
+<!-- ================================================= -->
+
+<!--
+CREATE NEW FILE: about.html
+-->
+
+<body>
+
+    <div class="particles"></div>
+
+    <nav>
+
+        <div class="logo">
+            Weather<span>X</span>
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="forecast.html">Forecast</a></li>
+            <li><a href="charts.html">Charts</a></li>
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="section">
+
+        <h1 class="title">
+            About WeatherX
+        </h1>
+
+        <div class="card">
+
+            <p style="line-height:2;font-size:18px;">
+
+                WeatherX is a modern animated weather website
+                built using HTML, CSS, JavaScript and Chart.js.
+
+                Features include:
+
+                <br><br>
+
+                ✔ Dynamic Animated Backgrounds<br>
+                ✔ Glassmorphism UI<br>
+                ✔ Forecast Cards<br>
+                ✔ Scroll Effects<br>
+                ✔ Interactive Charts<br>
+                ✔ Multi-page Navigation<br>
+                ✔ Responsive Design<br>
+                ✔ Modern UI Animations
+
+                <br><br>
+
+                Designed & Developed by Saurabh.
+
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
