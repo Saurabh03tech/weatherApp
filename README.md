@@ -1,16 +1,5 @@
 A responsive Weather App built with React and Vite that provides real-time weather updates, forecasts, and weather insights using a modern and user-friendly interface.
 
-## 🚀 Features
-
-- 🔍 Search weather by city name
-- 🌡️ Real-time temperature display
-- ☁️ Weather condition with icons
-- 💧 Humidity information
-- 🌬️ Wind speed details
-- 📅 Weather forecast
-- 📱 Fully responsive design
-- ⚡ Fast and user-friendly interface
-
 ## 🛠️ Technologies Used
 
 - React.js
@@ -18,21 +7,6 @@ A responsive Weather App built with React and Vite that provides real-time weath
 - HTML5
 - CSS3
 
-## 📂 Project Structure
-
-```
-WeatherApp/
-│── public/
-│── src/
-│   ├── assets/
-│   ├── components/
-│   ├── pages/
-│   ├── App.jsx
-│   └── main.jsx
-│── package.json
-│── vite.config.js
-│── README.md
-```
 
 ## 📸 Screenshots
 
